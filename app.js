@@ -203,24 +203,6 @@ function loginStudent() {
         alert('الرجاء إدخال الاسم الكامل والبريد الإلكتروني للمتابعة.');
         return;
     }
-    localStorage.setItem('cyber_student_name', name);
-    localStorage.setItem('cyber_student_email', email);
-    showLoggedInState(name);
-}
-
-function showLoggedInState(name) {
-    document.getElementById('loginOverlay').style.display = 'none';
-    document.getElementById('studentBadge').style.display = 'block';
-    document.getElementById('displayStudentName').innerText = name;
-}
-
-function loginStudent() {
-    var name = document.getElementById('studentNameInput').value.trim();
-    var email = document.getElementById('studentEmailInput').value.trim();
-    if (!name || !email) {
-        alert('الرجاء إدخال الاسم الكامل والبريد الإلكتروني للمتابعة.');
-        return;
-    }
 
     localStorage.setItem('cyber_student_name', name);
     localStorage.setItem('cyber_student_email', email);
@@ -237,6 +219,21 @@ function loginStudent() {
             Login_Time: new Date().toLocaleString()
         })
     });
+}
+
+function showLoggedInState(name) {
+    var overlay = document.getElementById('loginOverlay');
+    var badge = document.getElementById('studentBadge');
+    var nameDisplay = document.getElementById('displayStudentName');
+    if (overlay) overlay.style.display = 'none';
+    if (badge) badge.style.display = 'block';
+    if (nameDisplay) nameDisplay.innerText = name;
+}
+
+function logoutStudent() {
+    localStorage.removeItem('cyber_student_name');
+    localStorage.removeItem('cyber_student_email');
+    window.location.reload();
 }
 
 // نهاية ملف app.js
