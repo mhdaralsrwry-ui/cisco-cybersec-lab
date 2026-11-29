@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية Cisco Cybersecurity Essentials</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">🛡️ Cisco CyberSec</div>
+        <div class="nav-label">وحدات المنهج (شرح + اختبار)</div>
+        <ul class="nav-menu">
+            <li><button id="nav-modules" class="nav-btn active" onclick="switchTab('modules')">📚 الوحدات الثمانية</button></li>
+            <li><button class="nav-btn" onclick="openModule(1)">1️⃣ الوحدة 1: الخبراء والمجرمون</button></li>
+            <li><button class="nav-btn" onclick="openModule(2)">2️⃣ الوحدة 2: مكعب McCumber</button></li>
+            <li><button class="nav-btn" onclick="openModule(3)">3️⃣ الوحدة 3: التهديدات والهجمات</button></li>
+            <li><button class="nav-btn" onclick="openModule(4)">4️⃣ الوحدة 4: حماية الأسرار</button></li>
+            <li><button class="nav-btn" onclick="openModule(5)">5️⃣ الوحدة 5: ضمان النزاهة</button></li>
+            <li><button class="nav-btn" onclick="openModule(6)">6️⃣ الوحدة 6: التسعات الخمس</button></li>
+            <li><button class="nav-btn" onclick="openModule(7)">7️⃣ الوحدة 7: تحصين المملكة</button></li>
+            <li><button class="nav-btn" onclick="openModule(8)">8️⃣ الوحدة 8: متخصصو الأمن</button></li>
+        </ul>
+        <div class="nav-label">المختبرات التطبيقية</div>
+        <ul class="nav-menu">
+            <li><button id="nav-mccumber" class="nav-btn" onclick="switchTab('mccumber')">🧊 محاكي McCumber</button></li>
+            <li><button id="nav-crypto" class="nav-btn" onclick="switchTab('crypto')">🔐 مختبر التشفير</button></li>
+            <li><button id="nav-uptime" class="nav-btn" onclick="switchTab('uptime')">⏱️ حاسبة التسعات الخمس</button></li>
+            <li><button id="nav-network" class="nav-btn" onclick="switchTab('network')">🌐 فاحص الشبكات و IP</button></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <div class="top-header">
+            <div><h1>منصة كورس Cybersecurity Essentials v1.1</h1><p style="color:var(--muted); font-size:0.9rem;">شرح مفصل خطوة بخطوة لجميع الوحدات الثمانية مع اختبارات ومختبرات تطبيقية</p></div>
+            <span class="badge">8 Modules</span>
+        </div>
+
+        <div id="modules" class="section active">
+            <div class="grid-cards">
+                <div class="card"><div><span class="mod-num">الوحدة 1</span><h3>عالم الخبراء والمجرمين</h3><p>تصنيف المخترقين، التهديدات، وإطار NIST.</p></div><button class="btn btn-primary" onclick="openModule(1)">ابدأ الشرح والاختبار ←</button></div>
+                <div class="card"><div><span class="mod-num">الوحدة 2</span><h3>مكعب McCumber</h3><p>ثالوث CIA، حالات البيانات، والإجراءات المضادة.</p></div><button class="btn btn-primary" onclick="openModule(2)">ابدأ الشرح والاختبار ←</button></div>
+                <div class="card"><div><span class="mod-num">الوحدة 3</span><h3>التهديدات والهجمات</h3><p>البرمجيات الخبيثة، الهندسة الاجتماعية، وهجمات الويب.</p></div><button class="btn btn-primary" onclick="openModule(3)">ابدأ الشرح والاختبار ←</button></div>
+                <div class="card"><div><span class="mod-num">الوحدة 4</span><h3>فن حماية الأسرار</h3><p>التشفير المتماثل وغير المتماثل، وإخفاء البيانات.</p></div><button class="btn btn-primary" onclick="openModule(4)">ابدأ الشرح والاختبار ←</button></div>
+                <div class="card"><div><span class="mod-num">الوحدة 5</span><h3>فن ضمان النزاهة</h3><p>دوال التجزئة Hashing والتوقيعات الرقمية.</p></div><button class="btn btn-primary" onclick="openModule(5)">ابدأ الشرح والاختبار ←</button></div>
+                <div class="card"><div><span class="mod-num">الوحدة 6</span><h3>عالم التسعات الخمس</h3><p>التوافر العالي 99.999% و RAID والتعافي من الكوارث.</p></div><button class="btn btn-primary" onclick="openModule(6)">ابدأ الشرح والاختبار ←</button></div>
+                <div class="card"><div><span class="mod-num">الوحدة 7</span><h3>تحصين المملكة</h3><p>الجدران النارية، IDS/IPS، وتصليد الأنظمة.</p></div><button class="btn btn-primary" onclick="openModule(7)">ابدأ الشرح والاختبار ←</button></div>
+                <div class="card"><div><span class="mod-num">الوحدة 8</span><h3>متخصصو الأمن</h3><p>الأخلاقيات، أدوات الفحص، وخارطة الطريق المهنية.</p></div><button class="btn btn-primary" onclick="openModule(8)">ابدأ الشرح والاختبار ←</button></div>
+            </div>
+        </div>
+
+        <div id="module-viewer" class="section"></div>
+
+        <div id="mccumber" class="section">
+            <div class="tool-panel">
+                <h2>🧊 محاكي مكعب McCumber (تطبيق الوحدة 2)</h2>
+                <label>1. هدف الحماية:</label>
+                <select id="cubeGoal"><option value="c">السرية (Confidentiality)</option><option value="i">النزاهة (Integrity)</option><option value="a">التوافر (Availability)</option></select>
+                <label>2. حالة البيانات:</label>
+                <select id="cubeState"><option value="rest">مخزنة (Data at Rest)</option><option value="transit">منقولة (Data in Transit)</option></select>
+                <button class="btn btn-primary" onclick="analyzeCube()">تحليل الحماية</button>
+                <div id="cubeResult" class="step-box" style="margin-top:15px;">اختر المعايير واضغط تحليل...</div>
+            </div>
+        </div>
+
+        <div id="crypto" class="section">
+            <div class="tool-panel">
+                <h2>🔐 مختبر التشفير والنزاهة (وحدة 4 و 5)</h2>
+                <textarea id="cryptoInput" rows="3" placeholder="اكتب النص هنا..." style="direction:ltr;"></textarea>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="runCrypto('b64_enc')">Base64 ترميز</button>
+                    <button class="btn btn-secondary" onclick="runCrypto('b64_dec')">Base64 فك</button>
+                    <button class="btn btn-secondary" onclick="runCrypto('hex_enc')">Hex</button>
+                    <button class="btn btn-secondary" onclick="runCrypto('rot13')">ROT13</button>
+                    <button class="btn btn-primary" onclick="runCrypto('sha256')">SHA-256</button>
+                </div>
+                <textarea id="cryptoOutput" rows="3" readonly style="direction:ltr;"></textarea>
+            </div>
+        </div>
+
+        <div id="uptime" class="section">
+            <div class="tool-panel">
+                <h2>⏱️ حاسبة التسعات الخمس (تطبيق الوحدة 6)</h2>
+                <label>أدخل نسبة التوافر المطلوبة (مثال: 99.999):</label>
+                <input type="text" id="uptimePct" value="99.999" style="direction:ltr;">
+                <button class="btn btn-primary" onclick="calcUptime()">احسب وقت التوقف</button>
+                <div id="uptimeResult" class="step-box" style="margin-top:15px;">اضغط للحساب...</div>
+            </div>
+        </div>
+
+        <div id="network" class="section">
+            <div class="tool-panel">
+                <h2>🌐 فاحص الشبكات وعناوين IP (تطبيق الوحدة 7)</h2>
+                <div style="display:flex; gap:10px;">
+                    <input type="text" id="ipInput" placeholder="مثال: 8.8.8.8" style="margin-bottom:0; direction:ltr;">
+                    <button class="btn btn-primary" onclick="lookupIP()">فحص</button>
+                </div>
+                <div id="ipResult" class="step-box" style="margin-top:15px;">جاهز...</div>
+            </div>
+        </div>
+    </main>
+
+    <script src="course-data-1.js"></script>
+    <script src="course-data-2.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+<!-- نهاية ملف index.html -->
