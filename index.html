@@ -33,7 +33,12 @@
             <li><button id="nav-crypto" class="nav-btn" onclick="switchTab('crypto')">🔐 مختبر التشفير</button></li>
             <li><button id="nav-uptime" class="nav-btn" onclick="switchTab('uptime')">⏱️ حاسبة التسعات الخمس</button></li>
             <li><button id="nav-network" class="nav-btn" onclick="switchTab('network')">🌐 فاحص الشبكات و IP</button></li>
+            <li><button id="nav-firewall" class="nav-btn" onclick="switchTab('firewall')">🧱 محاكي الجدار الناري (وحدة 7)</button></li>
+            <li><button id="nav-exam" class="nav-btn" onclick="switchTab('exam'); startFinalExam();">🏆 الامتحان النهائي الشامل</button></li>
         </ul>
+        <div style="margin-top:auto; padding-top:15px; border-top:1px solid var(--border-color); font-size:0.8rem; color:var(--text-muted); text-align:center;">
+            Developed & Designed by:<br><strong style="color:var(--primary);">Eng. Mehdar Al-Suroori</strong>
+        </div>
     </aside>
 
     <main class="main-content">
@@ -104,6 +109,41 @@
                 <div id="ipResult" class="step-box" style="margin-top:15px;">جاهز...</div>
             </div>
         </div>
+                <div id="firewall" class="section">
+            <div class="tool-panel">
+                <h2>🧱 محاكي قواعد الجدار الناري (Firewall Simulator - وحدة 7)</h2>
+                <p style="color:var(--text-muted); margin-bottom:15px;">تدرب على إعداد سياسات الجدار الناري (ACL) واكتشف أثر السماح أو الحظر على أمان الشبكة:</p>
+                <label>اختر المنفذ / البروتوكول (Port):</label>
+                <select id="fwPort">
+                    <option value="443">Port 443 - HTTPS (تصفح آمن)</option>
+                    <option value="80">Port 80 - HTTP (تصفح غير مشفر)</option>
+                    <option value="22">Port 22 - SSH (إدارة مشفرة)</option>
+                    <option value="23">Port 23 - Telnet (إدارة غير مشفرة)</option>
+                    <option value="3389">Port 3389 - RDP (سطح المكتب البعيد)</option>
+                </select>
+                <label>الإجراء المطلوب (Action):</label>
+                <select id="fwAction">
+                    <option value="allow">سماح بالمرور (ALLOW)</option>
+                    <option value="block">حظر ومنع (BLOCK / DENY)</option>
+                </select>
+                <button class="btn btn-primary" onclick="testFirewall()">تطبيق القاعدة واختبار الأمان</button>
+                <div id="fwResult" class="step-box" style="margin-top:15px;">اختر المنفذ والإجراء ثم اضغط تطبيق...</div>
+            </div>
+        </div>
+
+        <div id="exam" class="section">
+            <div class="tool-panel">
+                <h2>🏆 الامتحان النهائي الشامل (Cybersecurity Essentials Exam)</h2>
+                <p style="color:var(--text-muted); margin-bottom:20px;">يضم هذا الاختبار 10 أسئلة عشوائية من الوحدات الثمانية لقياس جاهزيتك الكاملة.</p>
+                <div id="examContainer"></div>
+            </div>
+        </div>
+
+                <footer style="margin-top:40px; padding-top:20px; border-top:1px solid var(--border-color); text-align:center; color:var(--text-muted); font-size:0.85rem;">
+            جميع الحقوق محفوظة © 2026 | تم التطوير بواسطة <strong style="color:var(--primary);">Eng. Mehdar Al-Suroori</strong>
+        </footer>
+
+
     </main>
 
     <script src="course-data-1.js"></script>

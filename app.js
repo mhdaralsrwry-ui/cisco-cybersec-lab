@@ -101,4 +101,93 @@ async function lookupIP() {
         resBox.innerHTML = 'IP: ' + data.ip + '<br>الدولة: ' + data.country + ' - ' + data.city + '<br>المزود: ' + data.connection.isp;
     } catch (e) { resBox.innerHTML = 'تأكد من اتصال الإنترنت.'; }
 }
+// 1. محاكي الامتحان النهائي الشامل (Final Exam Simulator)
+var examQuestions = [];
+var userAnswers = {};
+
+function startFinalExam() {
+    examQuestions = [];
+    userAnswers = {};
+    // جمع جميع الأسئلة من الوحدات الثمانية
+    for (var m = 1; m <= 8; m++) {
+        if (allModules[m] && allModules[m].quiz) {
+            allModules[m].quiz.forEach(function(q) {
+                examQuestions.push({ mod: m, q: q.q, opts: q.opts, ans: q.ans });
+            });
+        }
+    }
+    // خلط الأسئلة عشوائياً واختيار 10 أسئلة
+    examQuestions.sort(function() { return 0.5 - Math.random(); });
+    examQuestions = examQuestions.slice(0, 10);
+
+    var html = '';
+    examQuestions.forEach(function(item, idx) {
+        html += '<div class="quiz-box">';
+        html += '<span class="mod-num">من الوحدة ' + item.mod + '</span>';
+        html += '<p style="font-weight:bold; margin-bottom:10px;">س' + (idx + 1) + ': ' + item.q + '</p>';
+        item.opts.forEach(function(opt, oIdx) {
+            html += '<button id="ex-btn-' + idx + '-' + oIdx + '" class="quiz-option" onclick="selectExamOpt(' + idx + ',' + oIdx + ')">' + opt + '</button>';
+        });
+        html += '</div>';
+    });
+
+    html += '<button class="btn btn-primary" style="width:100%; padding:14px; font-size:1rem;" onclick="submitFinalExam()">إنهاء الامتحان وعرض النتيجة النهائية 🏆</button>';
+    html += '<div id="examResultBox" style="margin-top:20px;"></div>';
+    document.getElementById('examContainer').innerHTML = html;
+}
+
+function selectExamOpt(qIdx, oIdx) {
+    userAnswers[qIdx] = oIdx;
+    for (var i = 0; i < 4; i++) {
+        var b = document.getElementById('ex-btn-' + qIdx + '-' + i);
+        if (b) {
+            b.style.borderColor = (i === oIdx) ? '#00d9f5' : '#1e2d52';
+            b.style.backgroundColor = (i === oIdx) ? 'rgba(0, 217, 245, 0.15)' : '#111c3a';
+        }
+    }
+}
+
+function submitFinalExam() {
+    var score = 0;
+    examQuestions.forEach(function(item, idx) {
+        if (userAnswers[idx] === item.ans) score++;
+    });
+    var pct = Math.round((score / examQuestions.length) * 100);
+    var status = pct >= 70 ? '🎉 ناجح! مستواك ممتاز وجاهز لاختبار سيسكو.' : '⚠️ تحتاج لمراجعة بعض الوحدات ثم المحاولة مرة أخرى.';
+    var color = pct >= 70 ? '#00f5a0' : '#ffb703';
+
+    document.getElementById('examResultBox').innerHTML = 
+        '<div class="step-box" style="border-color:' + color + '; text-align:center;">' +
+        '<h3 style="color:' + color + '; font-size:1.4rem;">النتيجة النهائية: ' + score + ' من ' + examQuestions.length + ' (' + pct + '%)</h3>' +
+        '<p style="margin-top:10px; font-weight:bold;">' + status + '</p>' +
+        '<button class="btn btn-secondary" style="margin-top:15px;" onclick="startFinalExam()">إعادة الامتحان بأسئلة جديدة ↻</button>' +
+        '</div>';
+}
+
+// 2. مختبر محاكاة الجدار الناري (Firewall Simulator)
+function testFirewall() {
+    var port = document.getElementById('fwPort').value;
+    var action = document.getElementById('fwAction').value;
+    var res = document.getElementById('fwResult');
+    
+    var portInfo = {
+        "80": { name: "HTTP (تصفح الويب غير المشفر)", safe: false },
+        "443": { name: "HTTPS (تصفح الويب الآمن)", safe: true },
+        "22": { name: "SSH (التحكم الآمن عن بُعد)", safe: true },
+        "23": { name: "Telnet (التحكم غير المشفر - خطير جداً)", safe: false },
+        "3389": { name: "RDP (سطح المكتب البعيد)", safe: false }
+    };
+
+    var info = portInfo[port];
+    if (action === "allow" && info.safe) {
+        res.innerHTML = '✅ <strong>قرار سليم:</strong> تم السماح لبروتوكول ' + info.name + '. هذا المنفذ مشفر وآمن للاستخدام الضروري.';
+    } else if (action === "allow" && !info.safe) {
+        res.innerHTML = '🚨 <strong>تحذير أمني خطير:</strong> لقد فتحت منفذ ' + info.name + '! هذا يعرض الشبكة للتنصت والاختراق. يُنصح بحظره فوراً.';
+    } else if (action === "block" && !info.safe) {
+        res.innerHTML = '🛡️ <strong>حماية ممتازة:</strong> تم حظر منفذ ' + info.name + ' بنجاح، وبذلك أغلقت ثغرة شائعة أمام المهاجمين.';
+    } else {
+        res.innerHTML = '⚠️ <strong>تنبيه تشغيلي:</strong> لقد حظرت منفذ ' + info.name + '، هذا سيمنع الهجمات لكنه قد يعطل خدمات شرعية يحتاجها المستخدمون.';
+    }
+}
+
 // نهاية ملف app.js
