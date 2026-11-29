@@ -7,6 +7,21 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+        <div id="loginOverlay" style="position:fixed; inset:0; background:rgba(6,11,25,0.96); z-index:999; display:flex; align-items:center; justify-content:center; padding:20px;">
+        <div class="tool-panel" style="max-width:420px; width:100%; border-color:var(--primary); box-shadow:0 0 25px rgba(0,245,160,0.15);">
+            <div style="text-align:center; margin-bottom:20px;">
+                <span style="font-size:2.5rem;">🛡️</span>
+                <h2 style="color:var(--primary); margin-top:8px;">بوابة دخول الطلاب</h2>
+                <p style="color:var(--text-muted); font-size:0.9rem;">سجل بياناتك للوصول إلى الوحدات والمختبرات</p>
+            </div>
+            <label>الاسم الكامل للطالب (سيظهر في الشهادة):</label>
+            <input type="text" id="studentNameInput" placeholder="مثال: أحمد محمد علي">
+            <label>البريد الإلكتروني أو الرقم الأكاديمي:</label>
+            <input type="text" id="studentEmailInput" placeholder="student@example.com" style="direction:ltr;">
+            <button class="btn btn-primary" style="width:100%; padding:12px; font-size:1rem; margin-top:10px;" onclick="loginStudent()">دخول إلى المنصة ←</button>
+        </div>
+    </div>
+
     <div class="mobile-header">
         <div style="font-weight:bold; color:var(--primary); font-size:1.1rem;">🛡️ Cisco CyberSec</div>
         <button class="menu-toggle" onclick="toggleMobileMenu()">☰ القائمة</button>
@@ -15,6 +30,12 @@
 
     <aside id="sidebarMenu" class="sidebar">
         <div class="brand">🛡️ Cisco CyberSec</div>
+                <div id="studentBadge" style="background:rgba(0,245,160,0.08); border:1px solid rgba(0,245,160,0.25); padding:10px; border-radius:8px; margin-bottom:12px; font-size:0.85rem; display:none;">
+            <div style="color:var(--text-muted);">مرحباً بك،</div>
+            <strong id="displayStudentName" style="color:var(--primary); display:block; margin:3px 0;"></strong>
+            <button onclick="logoutStudent()" style="background:none; border:none; color:var(--danger); font-size:0.78rem; cursor:pointer; padding:0;">تسجيل الخروج 🚪</button>
+        </div>
+
         <div class="nav-label">وحدات المنهج (شرح + اختبار)</div>
         <ul class="nav-menu">
             <li><button id="nav-modules" class="nav-btn active" onclick="switchTab('modules')">📚 الوحدات الثمانية</button></li>
