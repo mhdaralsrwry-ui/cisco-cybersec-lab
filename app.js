@@ -214,11 +214,29 @@ function showLoggedInState(name) {
     document.getElementById('displayStudentName').innerText = name;
 }
 
-function logoutStudent() {
-    localStorage.removeItem('cyber_student_name');
-    localStorage.removeItem('cyber_student_email');
-    location.reload();
-}
+function loginStudent() {
+    var name = document.getElementById('studentNameInput').value.trim();
+    var email = document.getElementById('studentEmailInput').value.trim();
+    if (!name || !email) {
+        alert('الرجاء إدخال الاسم الكامل والبريد الإلكتروني للمتابعة.');
+        return;
+    }
 
+    localStorage.setItem('cyber_student_name', name);
+    localStorage.setItem('cyber_student_email', email);
+    showLoggedInState(name);
+
+    fetch("https://web3forms.com", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+            access_key: "cad2e7da-673d-46ff-b201-6a438f5fc610",
+            subject: "طالب جديد سجل الدخول في أكاديمية السايبر!",
+            Student_Name: name,
+            Student_Email_Or_ID: email,
+            Login_Time: new Date().toLocaleString()
+        })
+    });
+}
 
 // نهاية ملف app.js
