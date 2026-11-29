@@ -189,5 +189,36 @@ function testFirewall() {
         res.innerHTML = '⚠️ <strong>تنبيه تشغيلي:</strong> لقد حظرت منفذ ' + info.name + '، هذا سيمنع الهجمات لكنه قد يعطل خدمات شرعية يحتاجها المستخدمون.';
     }
 }
+window.addEventListener('DOMContentLoaded', function() {
+    var savedName = localStorage.getItem('cyber_student_name');
+    if (savedName) {
+        showLoggedInState(savedName);
+    }
+});
+
+function loginStudent() {
+    var name = document.getElementById('studentNameInput').value.trim();
+    var email = document.getElementById('studentEmailInput').value.trim();
+    if (!name || !email) {
+        alert('الرجاء إدخال الاسم الكامل والبريد الإلكتروني للمتابعة.');
+        return;
+    }
+    localStorage.setItem('cyber_student_name', name);
+    localStorage.setItem('cyber_student_email', email);
+    showLoggedInState(name);
+}
+
+function showLoggedInState(name) {
+    document.getElementById('loginOverlay').style.display = 'none';
+    document.getElementById('studentBadge').style.display = 'block';
+    document.getElementById('displayStudentName').innerText = name;
+}
+
+function logoutStudent() {
+    localStorage.removeItem('cyber_student_name');
+    localStorage.removeItem('cyber_student_email');
+    location.reload();
+}
+
 
 // نهاية ملف app.js
