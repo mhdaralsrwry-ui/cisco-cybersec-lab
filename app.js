@@ -1,3 +1,5 @@
+function toggleMobileMenu() { document.getElementById('sidebarMenu').classList.toggle('open'); }
+
 const allModules = Object.assign({}, modulesPart1, modulesPart2);
 
 function switchTab(tabId) {
@@ -6,6 +8,9 @@ function switchTab(tabId) {
     document.getElementById(tabId).classList.add('active');
     var navBtn = document.getElementById('nav-' + tabId);
     if (navBtn) navBtn.classList.add('active');
+    var sb = document.getElementById('sidebarMenu');
+if (sb) sb.classList.remove('open');
+
 }
 
 function openModule(modId) {
